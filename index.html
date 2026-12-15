@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premier Application Hub | Application Processing, Document Formatting &amp; Portal Support</title>
+  <meta name="description" content="Premier Application Hub provides online application processing, document formatting and digital portal support for students and professionals." />
+
+  <!-- Typography (free Google Fonts). Replace or remove freely. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================
+       THEME TOKENS — edit colours here
+       ========================================================== */
+    :root {
+      --navy: #0F172A;          /* primary: deep navy */
+      --navy-soft: #1E293B;
+      --white: #FFFFFF;
+      --slate: #F8FAFC;         /* section background */
+      --line: #E2E8F0;
+      --text: #334155;
+      --muted: #64748B;
+      --gold: #B08D57;          /* subtle accent */
+      --gold-deep: #8A6A3B;
+      --whatsapp: #25D366;      /* WhatsApp buttons only */
+      --whatsapp-deep: #1DA851;
+      --radius: 10px;
+      --max: 1120px;
+    }
+
+    /* ==========================================================
+       BASE
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { color: var(--navy); line-height: 1.25; margin: 0 0 .6em; }
+    h1, h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    h3 { font-size: 1.15rem; font-weight: 600; font-family: "Inter", system-ui, sans-serif; }
+    p { margin: 0 0 1em; }
+    a { color: inherit; }
+    .container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+    section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+    .eyebrow {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: .75rem;
+    }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 62ch; }
+
+    /* ==========================================================
+       BUTTONS
+       ========================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .9rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .98rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-whatsapp { background: var(--whatsapp); color: var(--navy); }
+    .btn-whatsapp:hover { background: var(--whatsapp-deep); color: var(--white); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-soft); }
+    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,.55); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+    .btn-outline-dark { background: transparent; color: var(--navy); border-color: var(--navy); }
+    .btn-outline-dark:hover { background: var(--navy); color: var(--white); }
+    .btn-small { padding: .55rem 1rem; font-size: .88rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .85rem; }
+
+    /* ==========================================================
+       HEADER / NAV
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(176,141,87,.35);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .brand-mark {
+      width: 38px; height: 38px;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+    .brand-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: .01em;
+    }
+    .nav-links { display: flex; align-items: center; gap: .6rem; }
+    .nav-links a.nav-link {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      font-size: .92rem;
+      padding: .4rem .6rem;
+    }
+    .nav-links a.nav-link:hover { color: var(--white); }
+
+    /* ==========================================================
+       HERO
+       ========================================================== */
+    .hero {
+      background:
+        radial-gradient(1000px 400px at 85% -10%, rgba(176,141,87,.18), transparent 60%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: var(--white);
+      padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(4rem, 8vw, 6.5rem);
+    }
+    .hero h1 { color: var(--white); max-width: 22ch; }
+    .hero .eyebrow { color: var(--gold); }
+    .hero p.sub {
+      font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+      color: rgba(255,255,255,.82);
+      max-width: 60ch;
+      margin-bottom: 2rem;
+    }
+    .hero-points {
+      list-style: none;
+      padding: 0;
+      margin: 2.4rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.6rem;
+      font-size: .92rem;
+      color: rgba(255,255,255,.78);
+    }
+    .hero-points li::before { content: "\2713\00a0"; color: var(--gold); font-weight: 700; }
+
+    /* ==========================================================
+       PROBLEMS
+       ========================================================== */
+    .problems-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 2.5rem;
+    }
+    .problem {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .problem .num {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--gold);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+    .problem p { margin: 0; font-size: .95rem; }
+    .who {
+      margin-top: 2.5rem;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+    .who strong { color: var(--navy); }
+
+    /* ==========================================================
+       SERVICES
+       ========================================================== */
+    .services { background: var(--slate); }
+    .cards {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-top: 2.75rem;
+    }
+    .card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 2rem 1.75rem 1.9rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured {
+      border: 2px solid var(--navy);
+      box-shadow: 0 18px 40px -20px rgba(15,23,42,.35);
+    }
+    .card .tag {
+      position: absolute;
+      top: -12px; left: 1.75rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+      border-radius: 999px;
+    }
+    .card .pkg-no {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .4rem;
+    }
+    .card h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.4rem; }
+    .card p.desc { font-size: .95rem; color: var(--muted); }
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.5rem;
+      flex: 1;
+    }
+    .card li {
+      position: relative;
+      padding-left: 1.4rem;
+      margin-bottom: .55rem;
+      font-size: .94rem;
+    }
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: .6em;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .scope-note {
+      margin-top: 2.25rem;
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--gold);
+      background: var(--white);
+      font-size: .93rem;
+      color: var(--text);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .scope-note strong { color: var(--navy); }
+
+    /* ==========================================================
+       PROCESS
+       ========================================================== */
+    .steps {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      margin-top: 2.75rem;
+      counter-reset: step;
+    }
+    .step {
+      border-top: 2px solid var(--navy);
+      padding-top: 1.4rem;
+    }
+    .step .step-no {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: .6rem;
+      display: block;
+    }
+    .step p { font-size: .95rem; margin: 0; }
+
+    /* ==========================================================
+       SAMPLE WORK (PLACEHOLDERS)
+       ========================================================== */
+    .samples { background: var(--slate); }
+    .samples-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      margin-top: 2.75rem;
+    }
+    /* PLACEHOLDER CARD — replace the inner .sample-body with your own image or example:
+       <img src="your-before-after.png" alt="Before and after document formatting" />  */
+    .sample {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .sample-body {
+      padding: 1.8rem 1.6rem;
+      min-height: 230px;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 22px, #EEF2F7 22px 23px),
+        var(--white);
+    }
+    .sample-body .doc-line {
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      margin-bottom: 11px;
+    }
+    .sample-body .doc-line.short { width: 55%; }
+    .sample-body .doc-line.title { height: 14px; background: #CBD5E1; width: 45%; margin-bottom: 18px; }
+    .sample-caption { padding: 1.25rem 1.6rem 1.5rem; border-top: 1px solid var(--line); }
+    .sample-caption h3 { margin-bottom: .3rem; }
+    .sample-caption p { margin: 0; font-size: .9rem; color: var(--muted); }
+
+    /* ==========================================================
+       PRIVACY & FAQ
+       ========================================================== */
+    .split {
+      display: grid;
+      gap: 3.5rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 900px) {
+      .split { grid-template-columns: 1fr 1.15fr; align-items: start; }
+    }
+    .privacy-box {
+      background: var(--navy);
+      color: rgba(255,255,255,.85);
+      border-radius: 14px;
+      padding: 2.25rem 2rem;
+    }
+    .privacy-box h2 { color: var(--white); font-size: 1.7rem; }
+    .privacy-box .eyebrow { color: var(--gold); }
+    .privacy-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0 0;
+    }
+    .privacy-box li {
+      padding: .7rem 0;
+      border-top: 1px solid rgba(255,255,255,.12);
+      font-size: .95rem;
+    }
+    .privacy-box li:first-child { border-top: 0; }
+    .privacy-box li strong { color: var(--white); }
+
+    .faq details {
+      border-bottom: 1px solid var(--line);
+      padding: 1.15rem 0;
+    }
+    .faq details:first-of-type { border-top: 1px solid var(--line); }
+    .faq summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq details p {
+      margin: .75rem 0 0;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================
+       CONTACT / CTA
+       ========================================================== */
+    .cta {
+      background: var(--slate);
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+    .cta h2 { margin-inline: auto; max-width: 22ch; }
+    .cta .lead { margin: 0 auto 2.25rem; text-align: center; }
+    .cta .btn-row { justify-content: center; }
+    .contact-details {
+      margin-top: 2.25rem;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+    .contact-details a { color: var(--navy); font-weight: 500; }
+
+    /* ==========================================================
+       FOOTER
+       ========================================================== */
+    .site-footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.7);
+      padding: 2.5rem 0;
+      font-size: .88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    .site-footer .brand-name { color: var(--white); }
+    .site-footer address { font-style: normal; line-height: 1.7; margin-top: .5rem; }
+    .site-footer .copy { margin-top: 1.5rem; color: rgba(255,255,255,.5); }
+    .footer-links a {
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      display: block;
+      margin-bottom: .4rem;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ==========================================================
+       RESPONSIVE
+       ========================================================== */
+    @media (max-width: 720px) {
+      .nav-links a.nav-link { display: none; }
+      .nav-links .btn { padding: .55rem .9rem; font-size: .85rem; }
+      .btn-row .btn { width: 100%; }
+      .btn { white-space: normal; }
+    }
+    @media (max-width: 420px) {
+      .brand-name { font-size: 1rem; }
+      .nav-links .btn-whatsapp span.long { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       1. HEADER & NAVIGATION
+       EDIT: Brand name, WhatsApp number and email are set once
+       here and repeated in the sections below.
+       WhatsApp link format: https://wa.me/<number without + or spaces>
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Premier Application Hub home">
+        <span class="brand-mark" aria-hidden="true">PA</span>
+        <span class="brand-name">Premier Application Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Quick contact">
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#process">Process</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <!-- WhatsApp number: +92 324 7127088 -->
+        <a class="btn btn-whatsapp btn-small" href="https://wa.me/923247127088" target="_blank" rel="noopener">
+          WhatsApp<span class="long">&nbsp;Us</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =======================================================
+         2. HERO
+         ======================================================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <span class="eyebrow">Online Application Specialists</span>
+        <h1 id="hero-title">Stress-Free Online Application Processing, Document Formatting &amp; Portal Support</h1>
+        <p class="sub">
+          Premier Application Hub saves students and professionals hours of work, prevents costly portal errors,
+          and ensures every document meets the exact submission guidelines of the institution or authority you are applying to.
+        </p>
+
+        <!-- Primary CTAs. Change the text or link here if needed. -->
+        <div class="btn-row">
+          <a class="btn btn-whatsapp" href="https://wa.me/923247127088" target="_blank" rel="noopener">
+            Message on WhatsApp
+          </a>
+          <a class="btn btn-outline" href="mailto:talootshammal2000@gmail.com">
+            Send an Email
+          </a>
+        </div>
+
+        <ul class="hero-points">
+          <li>Accurate form entry</li>
+          <li>Portal-compliant files</li>
+          <li>Pre-submission checklist</li>
+          <li>Strict confidentiality</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. WHO THIS HELPS & PROBLEMS SOLVED
+         ======================================================= -->
+    <section aria-labelledby="problems-title">
+      <div class="container">
+        <span class="eyebrow">Common Challenges</span>
+        <h2 id="problems-title">We remove the friction from every application</h2>
+        <p class="lead">Premier Application Hub is built for applicants who need a correct, complete submission the first time.</p>
+
+        <div class="problems-grid">
+          <!-- EDIT: Pain points shown below. Keep each short. -->
+          <article class="problem">
+            <div class="num">01</div>
+            <h3>Complex multi-step portals</h3>
+            <p>University, scholarship and job portals with many stages, dropdowns and mandatory fields, where a single error can delay a submission.</p>
+          </article>
+          <article class="problem">
+            <div class="num">02</div>
+            <h3>Strict file requirements</h3>
+            <p>Exact PDF formats, maximum file sizes and naming rules that are often rejected at upload without a clear explanation.</p>
+          </article>
+          <article class="problem">
+            <div class="num">03</div>
+            <h3>Unstructured documents</h3>
+            <p>CVs, statements of purpose and reports that need clear layout, consistent spacing and a professional presentation.</p>
+          </article>
+          <article class="problem">
+            <div class="num">04</div>
+            <h3>Tight deadlines</h3>
+            <p>Limited time to gather, verify, format and upload every document before the closing date.</p>
+          </article>
+        </div>
+
+        <p class="who">
+          <strong>Who we serve:</strong> students applying to universities and scholarships, and professionals applying for jobs, licences and programmes.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         4. SERVICE PACKAGES
+         EDIT: Prices are not listed. Add them inside each card
+         (e.g. <p class="price">PKR 0,000</p>) when ready.
+         ======================================================= -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <span class="eyebrow">Our Services</span>
+        <h2 id="services-title">Three service packages</h2>
+        <p class="lead">Choose the level of support that matches your application.</p>
+
+        <div class="cards">
+          <!-- PACKAGE 1 -->
+          <article class="card">
+            <div class="pkg-no">Package 1</div>
+            <h3>Document Formatting &amp; Polish</h3>
+            <p class="desc">Professional presentation of your documents, ready for upload.</p>
+            <ul>
+              <li>Layout, spacing and structure for CVs, resumes, statements, cover letters and reports</li>
+              <li>PDF conversion and merging</li>
+              <li>File-size optimisation to meet portal limits</li>
+            </ul>
+            <a class="btn btn-outline-dark btn-small" href="https://wa.me/923247127088" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          </article>
+
+          <!-- PACKAGE 2 (featured) -->
+          <article class="card featured">
+            <span class="tag">Most requested</span>
+            <div class="pkg-no">Package 2</div>
+            <h3>Online Application &amp; Portal Processing</h3>
+            <p class="desc">Accurate completion of the application on your behalf, from start to finish.</p>
+            <ul>
+              <li>Step-by-step form entry with careful review of every field</li>
+              <li>Portal navigation and account setup assistance</li>
+              <li>Document verification against the requirements</li>
+              <li>Attachment uploads</li>
+            </ul>
+            <a class="btn btn-navy btn-small" href="https://wa.me/923247127088" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          </article>
+
+          <!-- PACKAGE 3 -->
+          <article class="card">
+            <div class="pkg-no">Package 3</div>
+            <h3>Complete End-to-End Submission</h3>
+            <p class="desc">The full service, from document preparation to final submission.</p>
+            <ul>
+              <li>All of Package 1 (document formatting)</li>
+              <li>All of Package 2 (portal processing)</li>
+              <li>Pre-submission checklist</li>
+              <li>Completion summary delivered on finish</li>
+            </ul>
+            <a class="btn btn-outline-dark btn-small" href="https://wa.me/923247127088" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          </article>
+        </div>
+
+        <!-- Scope note: keep this wording to protect the service boundary. -->
+        <p class="scope-note">
+          <strong>Scope of service.</strong> Premier Application Hub provides document formatting, organisation and administrative
+          and portal assistance. All admission, examination, selection and approval decisions rest solely with the relevant
+          institution or authority.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. HOW WE WORK TOGETHER
+         ======================================================= -->
+    <section id="process" aria-labelledby="process-title">
+      <div class="container">
+        <span class="eyebrow">How It Works</span>
+        <h2 id="process-title">Three simple steps</h2>
+        <p class="lead">A clear process, with no surprises.</p>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-no">01</span>
+            <h3>Share your requirements</h3>
+            <p>Send your files, the requirements and your deadline via WhatsApp or email.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">02</span>
+            <h3>Confirm scope &amp; start</h3>
+            <p>We confirm the exact scope of work. A 50% advance begins the work.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">03</span>
+            <h3>Receive &amp; settle</h3>
+            <p>Receive your formatted files or portal update. The remaining 50% is settled upon completion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. SAMPLE WORK (PLACEHOLDERS)
+         EDIT: Replace each .sample-body with your own image, e.g.
+         <img src="images/before-after.png" alt="Before and after formatting" style="width:100%;display:block" />
+         ======================================================= -->
+    <section class="samples" aria-labelledby="samples-title">
+      <div class="container">
+        <span class="eyebrow">Sample Work</span>
+        <h2 id="samples-title">Examples of our work</h2>
+        <p class="lead">Illustrative examples. Replace with your own work when available.</p>
+
+        <div class="samples-grid">
+          <!-- PLACEHOLDER 1 -->
+          <figure class="sample" style="margin:0">
+            <div class="sample-body" aria-hidden="true">
+              <!-- PLACEHOLDER: Before-and-after document image goes here -->
+              <div class="doc-line title"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line short"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line short"></div>
+            </div>
+            <figcaption class="sample-caption">
+              <h3>Before &amp; After Document Formatting</h3>
+              <!-- PLACEHOLDER description: replace with a real example summary. -->
+              <p>Unstructured CV reformatted into a clean, consistent layout with a compliant PDF file size.</p>
+            </figcaption>
+          </figure>
+
+          <!-- PLACEHOLDER 2 -->
+          <figure class="sample" style="margin:0">
+            <div class="sample-body" aria-hidden="true">
+              <!-- PLACEHOLDER: Portal submission checklist image goes here -->
+              <div class="doc-line title"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line short"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line short"></div>
+            </div>
+            <figcaption class="sample-caption">
+              <h3>Complete Portal Submission Checklist</h3>
+              <!-- PLACEHOLDER description: replace with a real example summary. -->
+              <p>A verified checklist covering every form section, attachment and confirmation step before submission.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         7. PRIVACY, TRUST & FAQ
+         EDIT: FAQ answers below. Turnaround and payment terms
+         can be adjusted here.
+         ======================================================= -->
+    <section id="faq" aria-labelledby="trust-title">
+      <div class="container split">
+
+        <div class="privacy-box">
+          <span class="eyebrow">Privacy &amp; Trust</span>
+          <h2 id="trust-title">Our confidentiality guarantee</h2>
+          <p>Your information is handled with strict discipline at every stage.</p>
+          <ul>
+            <li><strong>Personal data</strong> is used only to complete your application.</li>
+            <li><strong>Logins and passwords</strong> are never stored beyond the task and never shared.</li>
+            <li><strong>Documents</strong> are never shared with any third party.</li>
+          </ul>
+        </div>
+
+        <div class="faq">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 style="margin-bottom:1rem">Quick answers</h2>
+
+          <!-- FAQ 1 -->
+          <details>
+            <summary>What is the turnaround time?</summary>
+            <p>Most work is completed within 24 to 72 hours, depending on the number of documents and the complexity of the portal. Urgent requests can be discussed directly on WhatsApp.</p>
+          </details>
+
+          <!-- FAQ 2 -->
+          <details>
+            <summary>How does payment work?</summary>
+            <p>Payment is made in two equal parts. A 50% advance is paid after the scope is confirmed, and the remaining 50% is settled when the work is complete.</p>
+          </details>
+
+          <!-- FAQ 3 -->
+          <details>
+            <summary>What should I send first?</summary>
+            <p>Send the application requirements or portal link, your current documents (CV, certificates, transcripts, identity documents) and your deadline. Any file already prepared will help us start faster.</p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         8. CONTACT CTA
+         ======================================================= -->
+    <section class="cta" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <span class="eyebrow">Get Started</span>
+        <h2 id="contact-title">Ready to get your application &amp; documents sorted?</h2>
+        <p class="lead">Contact us today to confirm your requirements and deadline.</p>
+
+        <div class="btn-row">
+          <a class="btn btn-whatsapp" href="https://wa.me/923247127088" target="_blank" rel="noopener">
+            Chat on WhatsApp: +92 324 7127088
+          </a>
+          <a class="btn btn-outline-dark" href="mailto:talootshammal2000@gmail.com">
+            Email: talootshammal2000@gmail.com
+          </a>
+        </div>
+
+        <p class="contact-details">
+          Office address: Village Council &amp; Union Council Sundrawal, Tehsil &amp; P.O. Barawal Bandi,<br />
+          District Upper Dir, Khyber Pakhtunkhwa, Pakistan
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       9. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <span class="brand-name">Premier Application Hub</span>
+          <address>
+            Village Council &amp; Union Council Sundrawal<br />
+            Tehsil &amp; P.O. Barawal Bandi, District Upper Dir<br />
+            Khyber Pakhtunkhwa, Pakistan
+          </address>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <p class="copy">&copy; 2026 Premier Application Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
