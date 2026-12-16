@@ -172,6 +172,38 @@
       color: rgba(255,255,255,.78);
     }
     .hero-points li::before { content: "\2713\00a0"; color: var(--gold); font-weight: 700; }
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; }
+    }
+    .hero-photo {
+      margin: 0;
+      max-width: 420px;
+      width: 100%;
+      justify-self: center;
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(176,141,87,.45);
+      box-shadow: 0 24px 50px -24px rgba(0,0,0,.6);
+    }
+    .hero-photo figcaption {
+      margin-top: .75rem;
+      font-size: .85rem;
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      letter-spacing: .04em;
+    }
 
     /* ==========================================================
        PROBLEMS
@@ -536,30 +568,37 @@
          2. HERO
          ======================================================= -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <span class="eyebrow">Online Application Specialists</span>
-        <h1 id="hero-title">Stress-Free Online Application Processing, Document Formatting &amp; Portal Support</h1>
-        <p class="sub">
-          Premier Application Hub saves students and professionals hours of work, prevents costly portal errors,
-          and ensures every document meets the exact submission guidelines of the institution or authority you are applying to.
-        </p>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">Online Application Specialists</span>
+          <h1 id="hero-title">Stress-Free Online Application Processing, Document Formatting &amp; Portal Support</h1>
+          <p class="sub">
+            Premier Application Hub saves students and professionals hours of work, prevents costly portal errors,
+            and ensures every document meets the exact submission guidelines of the institution or authority you are applying to.
+          </p>
 
-        <!-- Primary CTAs. Change the text or link here if needed. -->
-        <div class="btn-row">
-          <a class="btn btn-whatsapp" href="https://wa.me/923247127088" target="_blank" rel="noopener">
-            Message on WhatsApp
-          </a>
-          <a class="btn btn-outline" href="mailto:talootshammal2000@gmail.com">
-            Send an Email
-          </a>
+          <!-- Primary CTAs. Change the text or link here if needed. -->
+          <div class="btn-row">
+            <a class="btn btn-whatsapp" href="https://wa.me/923247127088" target="_blank" rel="noopener">
+              Message on WhatsApp
+            </a>
+            <a class="btn btn-outline" href="mailto:talootshammal2000@gmail.com">
+              Send an Email
+            </a>
+          </div>
+
+          <ul class="hero-points">
+            <li>Accurate form entry</li>
+            <li>Portal-compliant files</li>
+            <li>Pre-submission checklist</li>
+            <li>Strict confidentiality</li>
+          </ul>
         </div>
 
-        <ul class="hero-points">
-          <li>Accurate form entry</li>
-          <li>Portal-compliant files</li>
-          <li>Pre-submission checklist</li>
-          <li>Strict confidentiality</li>
-        </ul>
+        <figure class="hero-photo">
+          <img src="images/founder.jpg" alt="Tufail Ahmad, founder of Premier Application Hub" width="640" height="800" />
+          <figcaption>Tufail Ahmad, Founder</figcaption>
+        </figure>
       </div>
     </section>
 
